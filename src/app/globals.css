@@ -1,26 +1,406 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--ring);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-accent: var(--muted);
+  --color-sidebar-primary-foreground: var(--accent-foreground);
+  --color-sidebar-primary: var(--accent);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar: var(--panel);
+  --color-chart-5: var(--accent-secondary);
+  --color-chart-4: var(--accent);
+  --color-chart-3: var(--muted-foreground);
+  --color-chart-2: var(--foreground);
+  --color-chart-1: var(--accent-secondary);
+  --color-ring: var(--ring);
+  --color-input: var(--border);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-secondary: var(--muted);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-primary: var(--accent);
+  --color-popover-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-red: var(--brand-red);
+  --color-panel: var(--panel);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #f8f9fc;
+  --foreground: #0a0f1a;
+  --card: #ffffff;
+  --panel: #eef1f6;
+  --muted: #e8ecf2;
+  --muted-foreground: #5c6b7f;
+  --accent: #0052ff;
+  --accent-secondary: #4d7cff;
+  --brand-blue: #0052ff;
+  --brand-red: #e7131a;
+  --brand-red-soft: #ff3b42;
+  --accent-foreground: #ffffff;
+  --border: #d5dde8;
+  --ring: #0052ff;
+  --destructive: #e7131a;
+  --radius: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-[15px] leading-relaxed text-foreground antialiased;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.gradient-text {
+  background: linear-gradient(to right, #0052ff, #4d7cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-brand {
+  background: linear-gradient(135deg, #0052ff 0%, #4d7cff 45%, #e7131a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-bg {
+  background: linear-gradient(to right, #0052ff, #4d7cff);
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #0052ff 0%, #4d7cff 50%, #e7131a 100%);
+}
+
+.gradient-bg-diagonal {
+  background: linear-gradient(135deg, #0052ff, #e7131a);
+}
+
+.shadow-accent {
+  box-shadow: 0 2px 8px rgba(0, 82, 255, 0.2);
+}
+
+.dot-pattern {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Production data surfaces */
+.panel {
+  @apply rounded-xl border border-border bg-card shadow-sm;
+}
+
+.panel-header {
+  @apply flex items-center justify-between border-b border-border bg-panel px-4 py-2.5 first:rounded-t-xl;
+}
+
+.panel-body {
+  @apply p-4;
+}
+
+/* Campaign workspace (/campaign) — subtle rounded corners on shared UI */
+.workspace-root {
+  --radius: 0.5rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+}
+
+/* Theme radius tokens are 0px globally (art-deco marketing); Tailwind bakes
+   rounded-* utilities to border-radius: 0. Re-apply subtle radii in workspace. */
+.workspace-root :where(.rounded-sm) {
+  border-radius: var(--radius-sm);
+}
+
+.workspace-root :where(.rounded-md) {
+  border-radius: var(--radius-md);
+}
+
+.workspace-root :where(.rounded-lg) {
+  border-radius: var(--radius-lg);
+}
+
+.workspace-root :where(.rounded-xl) {
+  border-radius: var(--radius-xl);
+}
+
+.workspace-root :where(.rounded-2xl) {
+  border-radius: var(--radius-2xl);
+}
+
+.workspace-root :where(.rounded-t-xl) {
+  border-top-left-radius: var(--radius-xl);
+  border-top-right-radius: var(--radius-xl);
+}
+
+.workspace-root [data-slot="button"]:where(:not([class*="rounded"])) {
+  border-radius: var(--radius-md);
+}
+
+.workspace-root [data-slot="input"],
+.workspace-root [data-slot="textarea"],
+.workspace-root [data-slot="select-trigger"] {
+  border-radius: var(--radius-md);
+}
+
+.workspace-root [data-slot="progress-track"] {
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.workspace-root [data-slot="select-content"] {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.workspace-root .workspace-surface {
+  @apply overflow-hidden rounded-xl border border-border;
+}
+
+.workspace-root .workspace-inset {
+  @apply rounded-lg border border-border bg-card;
+}
+
+.data-label {
+  @apply font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground;
+}
+
+.data-value {
+  @apply text-sm font-semibold text-foreground;
+}
+
+.table-head {
+  @apply bg-panel px-3 py-2 text-left font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground;
+}
+
+.table-cell {
+  @apply border-t border-border px-3 py-2.5 align-top text-[13px];
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-dot,
+  .landing-float,
+  .landing-float-delayed,
+  .landing-marquee-track,
+  .landing-bar-pulse,
+  .landing-chart-line,
+  .landing-chart-area,
+  .landing-shield-draw,
+  .landing-check-draw,
+  .landing-timeline-grow,
+  .landing-fade-in,
+  .features-shimmer-active .features-shimmer-bar {
+    animation: none !important;
+  }
+}
+
+/* ─── Landing page ─── */
+
+.landing-hero {
+  background: linear-gradient(180deg, #f0f4ff 0%, var(--background) 55%);
+}
+
+.landing-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0, 82, 255, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 30%, rgba(231, 19, 26, 0.08), transparent),
+    radial-gradient(ellipse 50% 30% at 50% 90%, rgba(0, 82, 255, 0.06), transparent);
+}
+
+.landing-cta-mesh {
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 50%, rgba(0, 82, 255, 0.08), transparent),
+    radial-gradient(ellipse 50% 50% at 70% 50%, rgba(231, 19, 26, 0.06), transparent);
+}
+
+.landing-glow-blue {
+  background: radial-gradient(circle, rgba(0, 82, 255, 0.25), transparent 70%);
+  filter: blur(40px);
+}
+
+.landing-glow-red {
+  background: radial-gradient(circle, rgba(231, 19, 26, 0.2), transparent 70%);
+  filter: blur(40px);
+}
+
+@keyframes landing-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes landing-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes landing-chart-draw {
+  from { stroke-dashoffset: 400; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes landing-area-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes landing-bar-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes landing-shield-draw {
+  from { stroke-dashoffset: 400; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes landing-check-draw {
+  from { stroke-dashoffset: 80; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes landing-timeline-grow {
+  from { width: 0; }
+}
+
+@keyframes landing-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.landing-float {
+  animation: landing-float 5s ease-in-out infinite;
+}
+
+.landing-float-delayed {
+  animation: landing-float 5s ease-in-out 1.2s infinite;
+}
+
+.landing-marquee-track {
+  animation: landing-marquee 35s linear infinite;
+  width: max-content;
+}
+
+/* Industry marquee — full-width colorful labels */
+.marquee-label {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.marquee-saas {
+  background-image: linear-gradient(135deg, #0052ff, #4d7cff);
+}
+
+.marquee-fintech {
+  background-image: linear-gradient(135deg, #e7131a, #ff6b6b);
+}
+
+.marquee-health {
+  background-image: linear-gradient(135deg, #10b981, #34d399);
+}
+
+.marquee-auto {
+  background-image: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+
+.marquee-edtech {
+  background-image: linear-gradient(135deg, #8b5cf6, #c084fc);
+}
+
+.marquee-d2c {
+  background-image: linear-gradient(135deg, #0052ff, #e7131a);
+}
+
+@keyframes features-shimmer {
+  0% { transform: translateX(-100%) skewX(-12deg); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateX(200%) skewX(-12deg); opacity: 0; }
+}
+
+.features-shimmer-active .features-shimmer-bar {
+  background: linear-gradient(90deg, transparent, rgba(0, 82, 255, 0.15), transparent);
+  animation: features-shimmer 3s ease-in-out 0.8s infinite;
+}
+
+.landing-chart-line {
+  stroke-dasharray: 400;
+  animation: landing-chart-draw 2.5s ease-out forwards;
+}
+
+.landing-chart-area {
+  animation: landing-area-fade 2s ease-out 0.5s both;
+}
+
+.landing-bar-pulse {
+  animation: landing-bar-pulse 2s ease-in-out infinite;
+}
+
+.landing-shield-draw {
+  stroke-dasharray: 400;
+  animation: landing-shield-draw 2s ease-out forwards;
+}
+
+.landing-check-draw {
+  stroke-dasharray: 80;
+  animation: landing-check-draw 1s ease-out 1.2s both;
+}
+
+.landing-timeline-grow {
+  animation: landing-timeline-grow 1.2s ease-out both;
+}
+
+.landing-fade-in {
+  animation: landing-fade-in 0.6s ease-out both;
+}
+
+.landing-typewriter {
+  background: linear-gradient(135deg, #0052ff, #e7131a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
